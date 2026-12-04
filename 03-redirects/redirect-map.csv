@@ -16,9 +16,14 @@ https://www.exactbenefits.com/webinars/medicare-webinar-2023,https://www.exactbe
 https://www.exactbenefits.com/blog/do-employees-still-working-past-65-actually-need-medicare%20/webinars/medicare-and-preventive-services,https://www.exactbenefits.com/blog/do-employees-still-working-past-65-actually-need-medicare,301,"Malformed URL from one CMS link holding two addresses (1 inlink in crawl). Sends to the valid page named first",
 https://www.exactbenefits.com/ichra-strategy,https://www.exactbenefits.com/choice-ichra-strategy,301,"Page renamed so the address matches the CHOICE/ICHRA naming (D-059)",
 https://www.exactbenefits.com/ichra-and-medicare-services,https://www.exactbenefits.com/choice-ichra-and-medicare-services,301,"Page renamed so the address matches the CHOICE/ICHRA naming (D-059)",
-https://www.exactbenefits.com/ichra-administrators-platforms,https://www.exactbenefits.com/choice-ichra-administrators-platforms,301,"Page renamed so the address matches the CHOICE/ICHRA naming (D-059)",
-https://www.exactbenefits.com/ichra-for-brokers-and-peos,https://www.exactbenefits.com/choice-ichra-for-brokers-and-peos,301,"Page renamed so the address matches the CHOICE/ICHRA naming (D-059)",
-https://www.exactbenefits.com/ichra-for-employers-and-employees,https://www.exactbenefits.com/choice-ichra-for-employers-and-employees,301,"Page renamed so the address matches the CHOICE/ICHRA naming (D-059)",
+https://www.exactbenefits.com/ichra-administrators-platforms,https://www.exactbenefits.com/partnerships/choice-ichra-administrators,301,"Page renamed to CHOICE/ICHRA (D-059), then moved under /partnerships/ (D-061)",
+https://www.exactbenefits.com/ichra-for-brokers-and-peos,https://www.exactbenefits.com/partnerships/benefits-brokers,301,"Page renamed to CHOICE/ICHRA (D-059), then moved under /partnerships/ (D-061)",
+https://www.exactbenefits.com/ichra-for-employers-and-employees,https://www.exactbenefits.com/partnerships/employers,301,"Page renamed to CHOICE/ICHRA (D-059), then moved under /partnerships/ (D-061)",
+https://www.exactbenefits.com/choice-ichra-administrators-platforms,https://www.exactbenefits.com/partnerships/choice-ichra-administrators,301,"Partnership pages moved under /partnerships/, one page per partner type (D-061)",
+https://www.exactbenefits.com/choice-ichra-for-brokers-and-peos,https://www.exactbenefits.com/partnerships/benefits-brokers,301,"Partnership pages moved under /partnerships/, one page per partner type (D-061)",
+https://www.exactbenefits.com/choice-ichra-for-employers-and-employees,https://www.exactbenefits.com/partnerships/employers,301,"Partnership pages moved under /partnerships/, one page per partner type (D-061)",
+https://www.exactbenefits.com/medicare-for-financial-advisors,https://www.exactbenefits.com/partnerships/financial-advisors,301,"Partnership pages moved under /partnerships/, one page per partner type (D-061)",
+https://www.exactbenefits.com/partnerships,https://www.exactbenefits.com/#partnerships,301,"No index page for the /partnerships/ folder; send it to the partnership tiles on the home page (D-061)",
 # NOT REDIRECTED (reviewed 2026-11-08). These never served public content, or must stay free for a future page. See OQ-39.
 # /401 - Webflow password page (200 today, no content). No equivalent page; a homepage redirect is not appropriate.
 # /style-guide - Webflow internal page, unpublished (404 today).

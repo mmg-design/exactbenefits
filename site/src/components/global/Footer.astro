@@ -43,17 +43,18 @@ const columns = [
     title: "CHOICE/ICHRA",
     links: [
       { href: "/choice-ichra-strategy", label: "What is CHOICE/ICHRA?" },
-      {
-        href: "/choice-ichra-administrators-platforms",
-        label: "CHOICE/ICHRA for Administrators & Platforms",
-      },
       { href: "/choice-ichra-and-medicare-services", label: "CHOICE/ICHRA for Medicare" },
-      { href: "/choice-ichra-for-brokers-and-peos", label: "Medicare for Brokers & PEOs" },
-      { href: "/medicare-for-financial-advisors", label: "Medicare for Financial Advisors" },
-      {
-        href: "/choice-ichra-for-employers-and-employees",
-        label: "CHOICE/ICHRA for Employers and Employees",
-      },
+    ],
+  },
+  {
+    title: "Partnerships",
+    links: [
+      { href: "/partnerships/choice-ichra-administrators", label: "CHOICE/ICHRA Platforms & Administrators" },
+      { href: "/partnerships/peos", label: "PEOs" },
+      { href: "/partnerships/employers", label: "Employers & HR Teams" },
+      { href: "/partnerships/benefits-brokers", label: "Benefits Brokers & Consultants" },
+      { href: "/partnerships/financial-advisors", label: "Financial Advisors & Retirement Providers" },
+      { href: "/partnerships/hris", label: "HRIS & Benefits Technology" },
     ],
   },
 ];
@@ -146,7 +147,7 @@ const legal = [
       gap: var(--space-8) var(--site-gutter);
       align-items: start;
       @media (width >= 62rem) {
-        grid-template-columns: 2fr 1.25fr 1fr 1fr;
+        grid-template-columns: 2fr 1.25fr 1fr 1fr 1.25fr;
       }
     }
 

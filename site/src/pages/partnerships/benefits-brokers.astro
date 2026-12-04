@@ -18,23 +18,22 @@ import FaqSection from "@/components/section/FaqSection.astro";
 import ContactSection from "@/components/section/ContactSection.astro";
 import { partnershipTypes } from "@/lib/partnership-types";
 import whyEnrollment from "@/assets/images/home/home-why-enrollment.webp";
-import whyAnalysis from "@/assets/images/home/home-why-plan-analysis.webp";
 import TableComparison from "@/components/content/TableComparison.astro";
 import comparisonTexture from "@/assets/images/home/home-comparison-card-background.webp";
-import img0 from "@/assets/images/home/home-partnerships-peos.webp";
+import img0 from "@/assets/images/global/global-team-sarah.webp";
 import img1 from "@/assets/images/ichra/ichra-for-brokers-and-peos-feature-3.webp";
 import img2 from "@/assets/images/home/home-savings-icon-premium.webp";
 import img3 from "@/assets/images/ichra/ichra-for-brokers-and-peos-support.webp";
 
-const cards0 = [{"heading": "Personal coverage conversations", "text": "Discuss doctors, prescriptions, family needs, budget, and available coverage rather than sending people to a quote page.<a href=\"/choice-ichra-for-employers-and-employees\"> See how employers and employees use CHOICE/ICHRA Medicare support.</a>"}, {"heading": "A stronger employee experience", "text": "Offer a direct booking path, named support, educational resources, and follow-through for complex situations.<a href=\"/medicare-part-a-and-b\"> Share our step-by-step guide to applying for Medicare Part A and B online.</a>"}, {"heading": "Support that grows with the case", "text": "Begin with referrals, then add co-branded education, employer pages, and structured workflows as volume grows.<a href=\"/choice-ichra-administrators-platforms\"> See how CHOICE/ICHRA administrators and platforms can build the workflow.</a>"}];
+const cards0 = [{"heading": "Personal coverage conversations", "text": "Discuss doctors, prescriptions, family needs, budget, and available coverage rather than sending people to a quote page.<a href=\"/partnerships/employers\"> See how employers and employees use CHOICE/ICHRA Medicare support.</a>"}, {"heading": "A stronger employee experience", "text": "Offer a direct booking path, named support, educational resources, and follow-through for complex situations.<a href=\"/medicare-part-a-and-b\"> Share our step-by-step guide to applying for Medicare Part A and B online.</a>"}, {"heading": "Support that grows with the case", "text": "Begin with referrals, then add co-branded education, employer pages, and structured workflows as volume grows.<a href=\"/partnerships/choice-ichra-administrators\"> See how CHOICE/ICHRA administrators and platforms can build the workflow.</a>"}];
 const rows1 = [{"base": "Outside phone number", "highlight": "Defined warm handoff"}, {"base": "Unknown follow-up", "highlight": "Approved status visibility"}, {"base": "Regional limitations", "highlight": "Nationwide support model"}, {"base": "Relationship uncertainty", "highlight": "Your team remains central"}];
 const faqs2 = [{"q": "Will Exact take over our client relationship?", "a": "No. Exact supports the Medicare portion while the broker or PEO retains the broader benefits relationship.<strong></strong>"}, {"q": "Can Exact support one employee before we formalize a larger program?", "a": "The model can begin with a smaller referral relationship. Minimum onboarding and contracting requirements should be confirmed for each opportunity."}, {"q": "Can we use Exact across multiple states?", "a": "The proposed differentiator is one national Medicare relationship, subject to approved licensing and carrier language."}, {"q": "Can we co-brand employee communications?", "a": "Co-branded resources, employer pages, and scheduling experiences can be included when approved for the partnership."}];
 ---
 
-<Layout fullTitle={"CHOICE/ICHRA Medicare Support for Brokers and PEOs | Exact Benefits"} description={"Give CHOICE/ICHRA clients nationwide Medicare support while protecting the broker or PEO relationship with clear referrals, education, and enrollment help."}>
-  <HeroHome image={img0} imageAlt={"Smiling older woman with long gray hair wearing a light green turtleneck shirt."}>
-    <Eyebrow tag="h1" variant="tag">Medicare for Brokers & PEOs</Eyebrow>
-    <Heading tag="h2" variant="h2">How can brokers and PEOs add CHOICE/ICHRA Medicare support?</Heading>
+<Layout fullTitle={"CHOICE/ICHRA Medicare Support for Benefits Brokers | Exact Benefits"} description={"Give CHOICE/ICHRA clients nationwide Medicare support while protecting the broker relationship with clear referrals, education, and enrollment help."}>
+  <HeroHome image={img0} imageAlt={"Sarah, a smiling customer support representative wearing a headset"}>
+    <Eyebrow tag="h1" variant="tag">Medicare for {partnershipTypes.brokers.heading}</Eyebrow>
+    <Heading tag="h2" variant="h2">How can benefits brokers add CHOICE/ICHRA Medicare support?</Heading>
     <Paragraph variant="large" maxWidth={34}><strong>Give Medicare-eligible employees a consistent, nationwide support experience while your team remains the trusted benefits relationship.</strong></Paragraph>
     <ButtonWrapper>
       <Button element="link" size="large" href={"#call-anchor"}>schedule my onboarding call</Button>
@@ -43,7 +42,6 @@ const faqs2 = [{"q": "Will Exact take over our client relationship?", "a": "No. 
   <CarrierLogos />
   {[
     { type: partnershipTypes.brokers, image: whyEnrollment, imageAlt: "Two colleagues reviewing enrollment paperwork together" },
-    { type: partnershipTypes.peos, image: whyAnalysis, imageAlt: "Senior man in a grey cardigan reviewing plan options" },
   ].map(({ type, image, imageAlt }) => (
     <Section>
       <ContentWrapper variant="columns" reverse>
@@ -116,7 +114,7 @@ const faqs2 = [{"q": "Will Exact take over our client relationship?", "a": "No. 
       <Button element="link" size="large" href={"#call-anchor"}>Schedule a Consultation</Button>
     </ButtonWrapper>
   </Section>
-  <FaqSection tag={"FAQs"} heading={"What do brokers and PEOs ask before working with Exact?"} items={faqs2} />
+  <FaqSection tag={"FAQs"} heading={"What do benefits brokers ask before working with Exact?"} items={faqs2} />
   <PartnershipsSection />
   <NewsletterSection />
   <ContactSection />

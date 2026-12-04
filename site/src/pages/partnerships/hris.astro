@@ -18,20 +18,19 @@ import FaqSection from "@/components/section/FaqSection.astro";
 import ContactSection from "@/components/section/ContactSection.astro";
 import { partnershipTypes } from "@/lib/partnership-types";
 import whyWorkshops from "@/assets/images/home/home-why-workshops.webp";
-import whySupport from "@/assets/images/home/home-why-ongoing-support.webp";
-import img0 from "@/assets/images/home/home-partnerships-administrators.webp";
+import img0 from "@/assets/images/home/home-why-ongoing-support.webp";
 import img1 from "@/assets/images/ichra/ichra-administrators-platforms-feature-3.webp";
 import img2 from "@/assets/images/home/home-savings-icon-premium.webp";
 
 const cards0 = [{"heading": "Eligibility moment", "text": "The participant reaches the Medicare branch of the journey.<a href=\"/creating-a-social-security-account\"> Share our guide to setting up a my Social Security account.</a>"}, {"heading": "Embedded scheduling", "text": "A dedicated link creates the next step."}, {"heading": "Consultation", "text": "A specialist reviews the participant's situation."}, {"heading": "Enrollment support", "text": "Timing and next actions are coordinated.<a href=\"/enrolling-in-part-d\"> See our step-by-step Medicare Part D enrollment guide.</a>"}];
-const cards1 = [{"heading": "Dedicated booking path", "text": "Move participants directly into the right consultation rather than asking them to restart elsewhere."}, {"heading": "Co-branded education", "text": "Prepare participants before Medicare eligibility becomes an urgent deadline.<a href=\"https://www.dol.gov/agencies/ebsa/laws-and-regulations/rules-and-regulations/completed-rulemaking/1210-ab87/individual-coverage-model-notice\"> See the Department of Labor's Individual Coverage HRA model notice.</a>"}, {"heading": "Phone and video support", "text": "Serve participants who need more than a self-service workflow.<a href=\"/choice-ichra-for-employers-and-employees\"> See how employers can support Medicare-eligible employees through a CHOICE/ICHRA.</a>"}, {"heading": "Named escalation contacts", "text": "Give operations teams a clear path when a participant needs extra help."}, {"heading": "Approved outcome reporting", "text": "Close the loop without exposing information that should remain private."}, {"heading": "National consistency", "text": "Replace scattered regional referrals with one Medicare support model."}];
-const faqs2 = [{"q": "Does Exact compete with our CHOICE/ICHRA platform?", "a": "No. Exact supports the Medicare portion while your platform retains the administration, enrollment, and reimbursement relationship."}, {"q": "Can the booking experience use our brand?", "a": "Custom links, co-branded resources, and other approved formats can be aligned to the partnership model."}, {"q": "Can data flow back to our platform?", "a": "A feedback loop can be included. Exact data fields, methods, frequency, and permissions require technical, privacy, and contractual approval."}, {"q": "How are escalations handled?", "a": "Each partner should have a named account and escalation contact rather than relying on a general queue."}];
+const cards1 = [{"heading": "Dedicated booking path", "text": "Move participants directly into the right consultation rather than asking them to restart elsewhere."}, {"heading": "Co-branded education", "text": "Prepare participants before Medicare eligibility becomes an urgent deadline.<a href=\"https://www.dol.gov/agencies/ebsa/laws-and-regulations/rules-and-regulations/completed-rulemaking/1210-ab87/individual-coverage-model-notice\"> See the Department of Labor's Individual Coverage HRA model notice.</a>"}, {"heading": "Phone and video support", "text": "Serve participants who need more than a self-service workflow.<a href=\"/partnerships/employers\"> See how employers can support Medicare-eligible employees through a CHOICE/ICHRA.</a>"}, {"heading": "Named escalation contacts", "text": "Give operations teams a clear path when a participant needs extra help."}, {"heading": "Approved outcome reporting", "text": "Close the loop without exposing information that should remain private."}, {"heading": "National consistency", "text": "Replace scattered regional referrals with one Medicare support model."}];
+const faqs2 = [{"q": "Does Exact compete with our platform?", "a": "No. Exact supports the Medicare portion while your platform retains the administration, enrollment, and reimbursement relationship."}, {"q": "Can the booking experience use our brand?", "a": "Custom links, co-branded resources, and other approved formats can be aligned to the partnership model."}, {"q": "Can data flow back to our platform?", "a": "A feedback loop can be included. Exact data fields, methods, frequency, and permissions require technical, privacy, and contractual approval."}, {"q": "How are escalations handled?", "a": "Each partner should have a named account and escalation contact rather than relying on a general queue."}];
 ---
 
-<Layout fullTitle={"CHOICE/ICHRA Administration and Medicare Support | Exact Benefits"} description={"Add a nationwide Medicare support layer to your CHOICE/ICHRA administration platform with participant education, warm handoffs, and enrollment guidance."}>
-  <HeroHome image={img0} imageAlt={"Smiling middle-aged man with gray hair and beard wearing a dark button-up shirt over a white t-shirt on a transparent white background."}>
-    <Eyebrow tag="h1" variant="tag">Medicare for CHOICE/ICHRA Administrators & Platforms</Eyebrow>
-    <Heading tag="h2" variant="h2">How can CHOICE/ICHRA administrators <br/>add Medicare support?</Heading>
+<Layout fullTitle={"Medicare Support for HRIS and Benefits Technology | Exact Benefits"} description={"Bring licensed Medicare guidance inside your HRIS or benefits platform, with a warm handoff, partner reporting, and no cost to you, your clients, or their employees."}>
+  <HeroHome image={img0} imageAlt={"Smiling support specialist wearing a headset"}>
+    <Eyebrow tag="h1" variant="tag">Medicare for {partnershipTypes.hris.heading}</Eyebrow>
+    <Heading tag="h2" variant="h2">How can HRIS and benefits technology platforms add Medicare support?</Heading>
     <Paragraph variant="large" maxWidth={34}><strong>Replace the disconnected Medicare referral with a nationwide, one-to-one participant experience that can work alongside your platform, brand, and service model.</strong></Paragraph>
     <ButtonWrapper>
       <Button element="link" size="large" href={"#call-anchor"}>schedule my onboarding call</Button>
@@ -39,8 +38,7 @@ const faqs2 = [{"q": "Does Exact compete with our CHOICE/ICHRA platform?", "a": 
   </HeroHome>
   <CarrierLogos />
   {[
-    { type: partnershipTypes.platforms, image: whyWorkshops, imageAlt: "Man wearing earbuds presenting during a live webinar" },
-    { type: partnershipTypes.hris, image: whySupport, imageAlt: "Smiling support specialist wearing a headset" },
+    { type: partnershipTypes.hris, image: whyWorkshops, imageAlt: "Man wearing earbuds presenting during a live webinar" },
   ].map(({ type, image, imageAlt }) => (
     <Section>
       <ContentWrapper variant="columns" reverse>
@@ -104,7 +102,7 @@ const faqs2 = [{"q": "Does Exact compete with our CHOICE/ICHRA platform?", "a": 
         </ContentWrapper>
     </Grid>
   </Section>
-  <FaqSection tag={"FAQs"} heading={"What do CHOICE/ICHRA administrators ask before choosing a Medicare partner?"} items={faqs2} />
+  <FaqSection tag={"FAQs"} heading={"What do HRIS and benefits technology teams ask before choosing a Medicare partner?"} items={faqs2} />
   <PartnershipsSection />
   <NewsletterSection />
   <ContactSection />

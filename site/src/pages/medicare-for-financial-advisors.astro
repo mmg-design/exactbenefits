@@ -1,0 +1,106 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Card from "@/components/item/Card.astro";
+import HeroHome from "@/components/section/HeroHome.astro";
+import CarrierLogos from "@/components/section/CarrierLogos.astro";
+import NewsletterSection from "@/components/section/NewsletterSection.astro";
+import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
+import ContactSection from "@/components/section/ContactSection.astro";
+import { partnershipTypes } from "@/lib/partnership-types";
+import heroImage from "@/assets/images/home/home-partnerships-insurtech.webp";
+import whyEnrollment from "@/assets/images/home/home-why-enrollment.webp";
+import planImage from "@/assets/images/strategy/ichra-strategy-feature-3.webp";
+import icon from "@/assets/images/home/home-savings-icon-premium.webp";
+
+/* Copy comes from Exact Benefits' "EB Partnership Types" document (D-055, D-059). */
+const type = partnershipTypes.advisors;
+
+/* Layout follows the Administrators & Platforms page, which the old Insurtech
+   Platforms tile linked to. Every card restates the partnership document. */
+const referralSteps = [
+  { heading: "Book", text: "Clients book through a dedicated scheduling link that matches them with an Exact Benefits Medicare Agent licensed in their state." },
+  { heading: "Meet", text: "Agents are salaried, not commissioned, and meet with your client by video or phone." },
+  { heading: "Next steps", text: "Every appointment ends with clear next steps." },
+  { heading: "Stay informed", text: "With your client’s permission, you can see where each referral stands." },
+];
+const planTouchpoints = [
+  { heading: "IRMAA surcharges", text: "Based on income from two years earlier." },
+  { heading: "HSA contributions", text: "Must stop once Medicare starts." },
+  { heading: "Part B and Part D timing", text: "A missed enrollment window can add a penalty to premiums for as long as your client has coverage." },
+];
+const partnerBenefits = [
+  "No cost to you or your clients",
+  "You keep the client relationship",
+  "You keep every tax and investment decision",
+  "50-state licensing footprint",
+];
+---
+
+<Layout fullTitle={"Medicare Support for Financial Advisors & Retirement Providers | Exact Benefits"} description={"Give your clients a licensed Medicare resource at no cost to you or them. You keep the client relationship; Exact Benefits handles Medicare education and enrollment."}>
+  <HeroHome image={heroImage} imageAlt={"Smiling elderly woman with short white hair"}>
+    <Eyebrow variant="tag">Medicare for {type.heading}</Eyebrow>
+    <Heading tag="h1" variant="h2">How can financial advisors and retirement providers add Medicare support?</Heading>
+    <Paragraph variant="large" maxWidth={34}><strong>Give every client a licensed Medicare resource, at no cost to you or your clients, while you keep the relationship and every tax and investment decision.</strong></Paragraph>
+    <ButtonWrapper>
+      <Button element="link" size="large" href={"#call-anchor"}>schedule my onboarding call</Button>
+    </ButtonWrapper>
+  </HeroHome>
+  <CarrierLogos />
+  <Section>
+    <ContentWrapper variant="columns" reverse>
+      <Eyebrow variant="tag">Medicare for {type.heading}</Eyebrow>
+      <Heading tag="h2" variant="h3">{type.heading}</Heading>
+      <Paragraph variant="large">{type.intro}</Paragraph>
+      <Heading tag="h3" variant="h5">How Exact Benefits helps</Heading>
+      <Paragraph>{type.answer}</Paragraph>
+      <Img slot="column2" src={whyEnrollment} alt={"Two colleagues reviewing enrollment paperwork together"} />
+    </ContentWrapper>
+  </Section>
+  <Section>
+    <ContentWrapper variant="columns" style="--_visual-ratio: 1 / 1;">
+      <Eyebrow variant="tag">MEDICARE AND RETIREMENT PLANNING</Eyebrow>
+      <Heading tag="h2" variant="h3">Where does Medicare touch the plan you built?</Heading>
+      <Paragraph variant="large">Medicare is where a retirement plan meets its first hard deadlines. We cover the places it touches the plan you built, so your clients get the timing right.</Paragraph>
+      <Grid xsmall={1} class="margin-top-6">
+        {planTouchpoints.map((c) => <Card raised headingVariant="h5" {...c} />)}
+      </Grid>
+      <Img slot="column2" src={planImage} alt={"Smiling older professional woman with short gray hair and glasses in an office, with colleagues behind her"} />
+    </ContentWrapper>
+  </Section>
+  <Section>
+    <ContentWrapper centered>
+      <Eyebrow variant="tag">HOW REFERRALS WORK</Eyebrow>
+      <Heading tag="h2" variant="h3">What happens when you refer a client?</Heading>
+    </ContentWrapper>
+    <Grid small={2} large={4}>
+      {referralSteps.map((c) => <Card raised headingVariant="h4" {...c} />)}
+    </Grid>
+  </Section>
+  <Section>
+    <ContentWrapper centered>
+      <Eyebrow variant="tag">PARTNER BENEFITS</Eyebrow>
+      <Heading tag="h2" variant="h3">What does an Exact Benefits Medicare Partnership give you?</Heading>
+      <Paragraph variant="large" maxWidth={60}>A licensed Medicare resource for every client, wherever they retire.</Paragraph>
+    </ContentWrapper>
+    <Grid small={2} large={4}>
+      {partnerBenefits.map((label) => (
+        <ContentWrapper>
+          <Img src={icon} alt="" variant="densities" width={48} transparent />
+          <Heading tag="h3" variant="h5">{label}</Heading>
+        </ContentWrapper>
+      ))}
+    </Grid>
+  </Section>
+  <PartnershipsSection />
+  <NewsletterSection />
+  <ContactSection />
+</Layout>

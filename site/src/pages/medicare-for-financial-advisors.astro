@@ -17,8 +17,8 @@ import PartnershipsSection from "@/components/section/PartnershipsSection.astro"
 import ContactSection from "@/components/section/ContactSection.astro";
 import { partnershipTypes } from "@/lib/partnership-types";
 import heroImage from "@/assets/images/home/home-partnerships-insurtech.webp";
-import whyEnrollment from "@/assets/images/home/home-why-enrollment.webp";
-import planImage from "@/assets/images/strategy/ichra-strategy-feature-3.webp";
+import partnershipImage from "@/assets/images/advisors/medicare-for-financial-advisors-partnership.webp";
+import retirementImage from "@/assets/images/advisors/medicare-for-financial-advisors-retirement.webp";
 import icon from "@/assets/images/home/home-savings-icon-premium.webp";
 
 /* Copy comes from Exact Benefits' "EB Partnership Types" document (D-055, D-059). */
@@ -62,7 +62,7 @@ const partnerBenefits = [
       <Paragraph variant="large">{type.intro}</Paragraph>
       <Heading tag="h3" variant="h5">How Exact Benefits helps</Heading>
       <Paragraph>{type.answer}</Paragraph>
-      <Img slot="column2" src={whyEnrollment} alt={"Two colleagues reviewing enrollment paperwork together"} />
+      <Img slot="column2" src={partnershipImage} alt={"Older man with glasses reviewing paperwork at a desk by a bright window"} />
     </ContentWrapper>
   </Section>
   <Section>
@@ -73,7 +73,7 @@ const partnerBenefits = [
       <Grid xsmall={1} class="margin-top-6">
         {planTouchpoints.map((c) => <Card raised headingVariant="h5" {...c} />)}
       </Grid>
-      <Img slot="column2" src={planImage} alt={"Smiling older professional woman with short gray hair and glasses in an office, with colleagues behind her"} />
+      <Img slot="column2" src={retirementImage} alt={"Smiling older couple riding bicycles together on a sunny tree-lined street"} />
     </ContentWrapper>
   </Section>
   <Section>

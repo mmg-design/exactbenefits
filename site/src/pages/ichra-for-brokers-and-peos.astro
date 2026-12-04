@@ -16,6 +16,7 @@ import NewsletterSection from "@/components/section/NewsletterSection.astro";
 import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
 import FaqSection from "@/components/section/FaqSection.astro";
 import ContactSection from "@/components/section/ContactSection.astro";
+import { partnershipTypes } from "@/lib/partnership-types";
 import TableComparison from "@/components/content/TableComparison.astro";
 import comparisonTexture from "@/assets/images/home/home-comparison-card-background.webp";
 import img0 from "@/assets/images/home/home-partnerships-peos.webp";
@@ -30,7 +31,7 @@ const faqs2 = [{"q": "Will Exact take over our client relationship?", "a": "No. 
 
 <Layout fullTitle={"ICHRA Medicare Support for Brokers and PEOs | Exact Benefits"} description={"Give ICHRA clients nationwide Medicare support while protecting the broker or PEO relationship with clear referrals, education, and enrollment help."}>
   <HeroHome image={img0} imageAlt={"Smiling older woman with long gray hair wearing a light green turtleneck shirt."}>
-    <Eyebrow variant="tag">ICHRA FOR BROKERS AND PEOS</Eyebrow>
+    <Eyebrow variant="tag">MEDICARE FOR BROKERS & PEOS</Eyebrow>
     <Heading tag="h1" variant="h2">How can brokers and PEOs add ICHRA Medicare support?</Heading>
     <Paragraph variant="large" maxWidth={34}><strong>Give Medicare-eligible employees a consistent, nationwide support experience while your team remains the trusted benefits relationship.</strong></Paragraph>
     <ButtonWrapper>
@@ -38,6 +39,16 @@ const faqs2 = [{"q": "Will Exact take over our client relationship?", "a": "No. 
     </ButtonWrapper>
   </HeroHome>
   <CarrierLogos />
+  {[partnershipTypes.brokers, partnershipTypes.peos].map((t, i) => (
+    <Section>
+      <ContentWrapper variant="columns" reverse={i % 2 === 1}>
+        <Eyebrow variant="tag">MEDICARE PARTNERSHIP</Eyebrow>
+        <Heading tag="h2" variant="h3">{t.heading}</Heading>
+        <Paragraph variant="large">{t.intro}</Paragraph>
+        <Card slot="column2" raised headingVariant="h4" heading="How Exact Benefits helps" text={t.answer} />
+      </ContentWrapper>
+    </Section>
+  ))}
   <Section>
     <ContentWrapper variant="columns" reverse style="--_visual-ratio: 1 / 1;">
     <Eyebrow variant="tag">ICHRA BROKER SUPPORT</Eyebrow>

@@ -1,0 +1,47 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import HeroHome from "@/components/section/HeroHome.astro";
+import CarrierLogos from "@/components/section/CarrierLogos.astro";
+import NewsletterSection from "@/components/section/NewsletterSection.astro";
+import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
+import ContactSection from "@/components/section/ContactSection.astro";
+import { partnershipTypes } from "@/lib/partnership-types";
+import heroImage from "@/assets/images/home/home-partnerships-insurtech.webp";
+import whyEnrollment from "@/assets/images/home/home-why-enrollment.webp";
+
+/* Copy comes from Exact Benefits' "EB Partnership Types" document (D-055, D-059). */
+const type = partnershipTypes.advisors;
+---
+
+<Layout fullTitle={"Medicare Support for Financial Advisors & Retirement Providers | Exact Benefits"} description={"Give your clients a licensed Medicare resource at no cost to you or them. You keep the client relationship; Exact Benefits handles Medicare education and enrollment."}>
+  <HeroHome image={heroImage} imageAlt={"Smiling elderly woman with short white hair"}>
+    <Eyebrow variant="tag">Medicare for {type.heading}</Eyebrow>
+    <Heading tag="h1" variant="h2">How can financial advisors and retirement providers add Medicare support?</Heading>
+    <Paragraph variant="large" maxWidth={34}><strong>Give every client a licensed Medicare resource, at no cost to you or your clients, while you keep the relationship and every tax and investment decision.</strong></Paragraph>
+    <ButtonWrapper>
+      <Button element="link" size="large" href={"#call-anchor"}>schedule my onboarding call</Button>
+    </ButtonWrapper>
+  </HeroHome>
+  <CarrierLogos />
+  <Section>
+    <ContentWrapper variant="columns" reverse>
+      <Eyebrow variant="tag">Medicare for {type.heading}</Eyebrow>
+      <Heading tag="h2" variant="h3">{type.heading}</Heading>
+      <Paragraph variant="large">{type.intro}</Paragraph>
+      <Heading tag="h3" variant="h5">How Exact Benefits helps</Heading>
+      <Paragraph>{type.answer}</Paragraph>
+      <Img slot="column2" src={whyEnrollment} alt={"Two colleagues reviewing enrollment paperwork together"} />
+    </ContentWrapper>
+  </Section>
+  <PartnershipsSection />
+  <NewsletterSection />
+  <ContactSection />
+</Layout>

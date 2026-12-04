@@ -16,6 +16,7 @@ import NewsletterSection from "@/components/section/NewsletterSection.astro";
 import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
 import FaqSection from "@/components/section/FaqSection.astro";
 import ContactSection from "@/components/section/ContactSection.astro";
+import { partnershipTypes } from "@/lib/partnership-types";
 import img0 from "@/assets/images/home/home-partnerships-administrators.webp";
 import img1 from "@/assets/images/ichra/ichra-administrators-platforms-feature-3.webp";
 import img2 from "@/assets/images/home/home-savings-icon-premium.webp";
@@ -35,6 +36,16 @@ const faqs2 = [{"q": "Does Exact compete with our ICHRA platform?", "a": "No. Ex
     </ButtonWrapper>
   </HeroHome>
   <CarrierLogos />
+  {[partnershipTypes.platforms, partnershipTypes.hris].map((t, i) => (
+    <Section>
+      <ContentWrapper variant="columns" reverse={i % 2 === 1}>
+        <Eyebrow variant="tag">MEDICARE PARTNERSHIP</Eyebrow>
+        <Heading tag="h2" variant="h3">{t.heading}</Heading>
+        <Paragraph variant="large">{t.intro}</Paragraph>
+        <Card slot="column2" raised headingVariant="h4" heading="How Exact Benefits helps" text={t.answer} />
+      </ContentWrapper>
+    </Section>
+  ))}
   <Section>
     <ContentWrapper variant="columns" reverse style="--_visual-ratio: 1 / 1;">
     <Eyebrow variant="tag">ICHRA ADMINISTRATOR SUPPORT</Eyebrow>

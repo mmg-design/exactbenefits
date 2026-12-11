@@ -3,9 +3,31 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 
 type NavLink = { href: string; label: string };
 
+/** A card in a mega panel: icon tile, title and a one- or two-line description. */
+export type MegaLink = NavLink & {
+  /** One or two short lines under the title. */
+  description: string;
+  /** Raw SVG markup of a line icon (a trusted file from src/assets/icons, imported with ?raw). */
+  icon: string;
+};
+
 export type NavItem =
-  | { label: string; href: string; links?: never }
-  | { label: string; links: NavLink[]; href?: never };
+  | { label: string; href: string; links?: never; cards?: never; footer?: never }
+  | { label: string; links: NavLink[]; href?: never; cards?: never; footer?: never }
+  | {
+      label: string;
+      /** Opens a wide panel of icon cards. */
+      cards: MegaLink[];
+      /** Link at the foot of the panel, such as the section's landing page. */
+      footer: NavLink;
+      href?: never;
+      links?: never;
+    };
+
+/** Widest a mega panel gets, in rem. It also shrinks to fit the window. */
+const MEGA_WIDTH = 56;
+/** Space kept between a panel and the window edge, in px. */
+const EDGE = 24;
 
 interface Props {
   /** Top-level entries, in order. An entry with `links` opens a panel. */
@@ -32,10 +54,16 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
     setSliding(value !== "" && next !== "");
     const trigger = triggers.current.get(next);
     if (trigger && root.current) {
-      setPanelX(
-        trigger.getBoundingClientRect().left -
-          root.current.getBoundingClientRect().left,
-      );
+      const rootLeft = root.current.getBoundingClientRect().left;
+      let x = trigger.getBoundingClientRect().left - rootLeft;
+      /* A mega panel is wide: keep it inside the window instead of letting it run off the right. */
+      if (items.find((item) => item.label === next)?.cards) {
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const winWidth = document.documentElement.clientWidth;
+        const width = Math.min(MEGA_WIDTH * rem, winWidth - EDGE * 2);
+        x = Math.max(EDGE - rootLeft, Math.min(x, winWidth - EDGE - width - rootLeft));
+      }
+      setPanelX(x);
     }
     setValue(next);
   };
@@ -58,7 +86,62 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
       >
         <NavigationMenu.List className="nav-menu_list">
           {items.map((item) =>
-            item.links ? (
+            item.cards ? (
+              <NavigationMenu.Item key={item.label} value={item.label}>
+                <NavigationMenu.Trigger
+                  className="nav-menu_trigger"
+                  ref={(node) => {
+                    if (node) triggers.current.set(item.label, node);
+                  }}
+                >
+                  {item.label}
+                  <svg
+                    className="nav-menu_arrow"
+                    viewBox="0 0 66 70"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M17 2L50 34.9999L17 68"
+                      stroke="currentColor"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content
+                  className="nav-menu_content mega"
+                  style={{ "--_mega-width": `${MEGA_WIDTH}rem` } as CSSProperties}
+                >
+                  <ul className="nav-menu_cards">
+                    {item.cards.map((card) => (
+                      <li key={card.href}>
+                        <NavigationMenu.Link
+                          className="nav-menu_card"
+                          href={card.href}
+                          active={isCurrent(card.href)}
+                        >
+                          <span
+                            className="nav-menu_card-icon"
+                            aria-hidden="true"
+                            dangerouslySetInnerHTML={{ __html: card.icon }}
+                          />
+                          <span className="nav-menu_card-title">{card.label}</span>
+                          <span className="nav-menu_card-text">{card.description}</span>
+                        </NavigationMenu.Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <NavigationMenu.Link
+                    className="nav-menu_footer"
+                    href={item.footer.href}
+                    active={isCurrent(item.footer.href)}
+                  >
+                    {item.footer.label}
+                    <span aria-hidden="true"> →</span>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+            ) : item.links ? (
               <NavigationMenu.Item key={item.label} value={item.label}>
                 <NavigationMenu.Trigger
                   className="nav-menu_trigger"

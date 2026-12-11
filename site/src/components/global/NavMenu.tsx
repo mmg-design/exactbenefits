@@ -12,20 +12,20 @@ export type MegaLink = NavLink & {
 };
 
 export type NavItem =
-  | { label: string; href: string; links?: never; cards?: never; footer?: never }
-  | { label: string; links: NavLink[]; href?: never; cards?: never; footer?: never }
+  | { label: string; href: string; links?: never; cards?: never; intro?: never }
+  | { label: string; links: NavLink[]; href?: never; cards?: never; intro?: never }
   | {
       label: string;
-      /** Opens a wide panel of icon cards. */
+      /** Opens a wide, centred panel of icon cards. */
       cards: MegaLink[];
-      /** Link at the foot of the panel, such as the section's landing page. */
-      footer: NavLink;
+      /** Left column of the panel: a short message and a button, such as to the section's landing page. */
+      intro: { heading: string; button: NavLink };
       href?: never;
       links?: never;
     };
 
 /** Widest a mega panel gets, in rem. It also shrinks to fit the window. */
-const MEGA_WIDTH = 56;
+const MEGA_WIDTH = 74;
 /** Space kept between a panel and the window edge, in px. */
 const EDGE = 24;
 
@@ -56,12 +56,12 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
     if (trigger && root.current) {
       const rootLeft = root.current.getBoundingClientRect().left;
       let x = trigger.getBoundingClientRect().left - rootLeft;
-      /* A mega panel is wide: keep it inside the window instead of letting it run off the right. */
+      /* A mega panel is wide: centre it in the window, under the whole nav. */
       if (items.find((item) => item.label === next)?.cards) {
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
         const winWidth = document.documentElement.clientWidth;
         const width = Math.min(MEGA_WIDTH * rem, winWidth - EDGE * 2);
-        x = Math.max(EDGE - rootLeft, Math.min(x, winWidth - EDGE - width - rootLeft));
+        x = (winWidth - width) / 2 - rootLeft;
       }
       setPanelX(x);
     }
@@ -112,6 +112,18 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
                   className="nav-menu_content mega"
                   style={{ "--_mega-width": `${MEGA_WIDTH}rem` } as CSSProperties}
                 >
+                  <div className="nav-menu_intro">
+                    <p className="nav-menu_intro-heading">{item.intro.heading}</p>
+                    <NavigationMenu.Link
+                      className="button_wrap nav-menu_intro-button"
+                      href={item.intro.button.href}
+                      active={isCurrent(item.intro.button.href)}
+                    >
+                      <span className="button_text text-style-trim">
+                        {item.intro.button.label}
+                      </span>
+                    </NavigationMenu.Link>
+                  </div>
                   <ul className="nav-menu_cards">
                     {item.cards.map((card) => (
                       <li key={card.href}>
@@ -131,14 +143,6 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <NavigationMenu.Link
-                    className="nav-menu_footer"
-                    href={item.footer.href}
-                    active={isCurrent(item.footer.href)}
-                  >
-                    {item.footer.label}
-                    <span aria-hidden="true"> →</span>
-                  </NavigationMenu.Link>
                 </NavigationMenu.Content>
               </NavigationMenu.Item>
             ) : item.links ? (

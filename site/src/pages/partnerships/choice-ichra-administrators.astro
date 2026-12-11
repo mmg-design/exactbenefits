@@ -15,7 +15,6 @@ import CarrierLogos from "@/components/section/CarrierLogos.astro";
 import NewsletterSection from "@/components/section/NewsletterSection.astro";
 import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
 import FaqSection from "@/components/section/FaqSection.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 import { partnershipTypes } from "@/lib/partnership-types";
 import whyWorkshops from "@/assets/images/home/home-why-workshops.webp";
 import img0 from "@/assets/images/home/home-partnerships-administrators.webp";
@@ -33,7 +32,7 @@ const faqs2 = [{"q": "Does Exact compete with our CHOICE/ICHRA platform?", "a": 
     <Heading tag="h2" variant="h2">How can CHOICE/ICHRA administrators <br/>add Medicare support?</Heading>
     <Paragraph variant="large" maxWidth={34}><strong>Replace the disconnected Medicare referral with a nationwide, one-to-one participant experience that can work alongside your platform, brand, and service model.</strong></Paragraph>
     <ButtonWrapper>
-      <Button element="link" size="large" href={"#call-anchor"}>Schedule My Discovery Call</Button>
+      <Button element="link" size="large" href={"/book-a-call"}>Schedule My Discovery Call</Button>
     </ButtonWrapper>
   </HeroHome>
   <CarrierLogos />
@@ -105,5 +104,4 @@ const faqs2 = [{"q": "Does Exact compete with our CHOICE/ICHRA platform?", "a": 
   <FaqSection tag={"FAQs"} heading={"What do CHOICE/ICHRA administrators ask before choosing a Medicare partner?"} items={faqs2} />
   <PartnershipsSection />
   <NewsletterSection />
-  <ContactSection />
 </Layout>

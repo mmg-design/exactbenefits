@@ -14,3 +14,13 @@ export const NOINDEX_ROUTES: string[] = ["/404", "/example-components", "/educat
 export const SITE_PHONE = { label: "+1 888-893-9553", href: "tel:+18888939553" };
 /** Legal entity shown in the footer copyright. */
 export const SITE_LEGAL_NAME = "Exact Benefits Group, LLC";
+
+/**
+ * Where every "Schedule my call" CTA goes (D-067): the booking page, which embeds the Exact Benefits
+ * Microsoft Bookings calendar. `CONTACT_HREF` is the page with the GHL contact form.
+ */
+export const CALL_HREF = "/book-a-call";
+export const CONTACT_HREF = "/contact";
+/** Exact Benefits Microsoft Bookings page, embedded on /book-a-call (tag registry: Microsoft Bookings). */
+export const BOOKING_URL =
+  "https://bookings.cloud.microsoft/bookwithme/user/7f4d972d037040538a12988bed01e2e6%40exactbenefitsgroup.com?anonymous&ismsaljsauthenabled=true";

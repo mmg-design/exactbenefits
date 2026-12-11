@@ -15,7 +15,6 @@ import CarrierLogos from "@/components/section/CarrierLogos.astro";
 import NewsletterSection from "@/components/section/NewsletterSection.astro";
 import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
 import FaqSection from "@/components/section/FaqSection.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 import img0 from "@/assets/images/home/home-partnerships-insurtech.webp";
 import img1 from "@/assets/images/ichra/ichra-and-medicare-services-feature-3.webp";
 import img2 from "@/assets/images/home/home-savings-icon-premium.webp";
@@ -32,7 +31,7 @@ const faqs2 = [{"q": "Can a CHOICE/ICHRA reimburse Medicare premiums?", "a": "Ce
     <Heading tag="h1" variant="h2">How can you complete the Medicare side of your CHOICE/ICHRA experience?</Heading>
     <Paragraph variant="large" maxWidth={34}><strong>CHOICE/ICHRA gives employees more control over coverage. Medicare eligibility introduces a different set of questions. Exact Benefits gives participants a connected path to education, individual guidance, enrollment support, and ongoing service.</strong></Paragraph>
     <ButtonWrapper>
-      <Button element="link" size="large" href={"#call-anchor"}>Schedule My Discovery Call</Button>
+      <Button element="link" size="large" href={"/book-a-call"}>Schedule My Discovery Call</Button>
     </ButtonWrapper>
   </HeroHome>
   <CarrierLogos />
@@ -95,5 +94,4 @@ const faqs2 = [{"q": "Can a CHOICE/ICHRA reimburse Medicare premiums?", "a": "Ce
   <FaqSection tag={"FAQs"} heading={"What should you know about CHOICE/ICHRA and Medicare?"} items={faqs2} />
   <PartnershipsSection />
   <NewsletterSection />
-  <ContactSection />
 </Layout>

@@ -5,23 +5,47 @@ import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import RichText from "@/components/typography/RichText.astro";
 import Img from "@/components/media/Img.astro";
+import Button from "@/components/Button.astro";
 import socialProof from "@/assets/images/home/home-contact-social-proof.webp";
+import { BOOKING_URL, CALL_HREF, CONTACT_HREF } from "@/consts.ts";
 
-interface Props {
+/*
+ * The booking and contact pages (D-067). Each page holds one of these; pages no longer end
+ * in a form section. `booking` links to the Microsoft Bookings calendar; `contact` embeds the
+ * GHL contact form (Contact_Global_Form, approved in forms-and-integrations.csv).
+ */
+type Props = {
   /** Set to `false` to omit the component. */
   render?: boolean;
-}
+  /** Heading level. Use `h1` when the section is the page's main content. */
+  headingTag?: "h1" | "h2";
+} & (
+  | {
+      /** Right-hand column: the Microsoft Bookings calendar. */
+      variant?: "booking";
+    }
+  | {
+      /** Right-hand column: the GHL contact form. */
+      variant: "contact";
+    }
+);
 
-const { render = true } = Astro.props;
+const { render = true, headingTag = "h2", variant = "booking" } = Astro.props;
+
+const contactFormId = "oWOZgQKl4qyF9tBwISAn";
+const heading = variant === "booking" ? "Ready to transform your Medicare?" : "Send us a message";
+const lead =
+  variant === "booking"
+    ? "Pick a time that works for you. A trusted team of experts will learn your situation and clearly lay out next steps."
+    : "Tell us a little about you and what you need, and our team will get back to you.";
 ---
 
-{/* #CONSULT and #call-anchor are the two targets links across the site use. */}
-<Section render={render} theme="dark" id="CONSULT" containerAttrs={{ id: "call-anchor" }}>
-  <ContentWrapper variant="columns">
+<Section render={render} theme="dark" id={variant === "booking" ? "call-anchor" : "contact"}>
+  <ContentWrapper variant={variant === "contact" ? "sticky-content" : "columns"}>
     <Img src={socialProof} alt="Three smiling Exact Benefits advisors" variant="densities" height={56} transparent />
-    <Heading tag="h2">Ready to transform your medicare?</Heading>
+    <Heading tag={headingTag}>{heading}</Heading>
     <Paragraph variant="large">
-      <strong>Speak to a trusted team of experts who will learn your situation and clearly lay out next steps.</strong>
+      <strong>{lead}</strong>
     </Paragraph>
     <RichText>
       <ul>
@@ -31,29 +55,55 @@ const { render = true } = Astro.props;
       </ul>
     </RichText>
     <Paragraph variant="large"><strong>4.9/5</strong> on 5,026 reviews</Paragraph>
-    <div slot="column2" class="contact-section_form">
-      <iframe
-        src="https://link.exactbenefits.com/widget/form/HDTct8e534HGTNvIt3Dr"
-        style="width:100%;height:79.8125rem;border:none;border-radius:3px"
-        id="inline-HDTct8e534HGTNvIt3Dr"
-        data-layout="{'id':'INLINE'}"
-        data-trigger-type="alwaysShow"
-        data-trigger-value=""
-        data-activation-type="alwaysActivated"
-        data-activation-value=""
-        data-deactivation-type="neverDeactivate"
-        data-deactivation-value=""
-        data-form-name="Consultation_Global_Form"
-        data-height="1277"
-        data-layout-iframe-id="inline-HDTct8e534HGTNvIt3Dr"
-        data-form-id="HDTct8e534HGTNvIt3Dr"
-        data-cookie-consent="true"
-        data-cookie-consent-provider="auto"
-        title="Consultation_Global_Form"
-      ></iframe>
-      <script is:inline src="https://link.exactbenefits.com/js/form_embed.js"></script>
-      <p class="contact-section_note text-style-small">By providing your phone number, you agree to receive messages from Exact Benefits. Message and data rates may apply. Text STOP to opt out or HELP for help. See our <a href="/sms-terms-of-service">SMS Terms of Service</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
-    </div>
+    {variant === "booking" ? (
+      <Paragraph>
+        Prefer to send a message instead? <a class="contact-section_link" href={CONTACT_HREF}>Use our contact form</a>.
+      </Paragraph>
+    ) : (
+      <Paragraph>
+        Ready to talk now? <a class="contact-section_link" href={CALL_HREF}>Book a call</a>.
+      </Paragraph>
+    )}
+
+    {variant === "booking" ? (
+      <div slot="column2" class="contact-section_form contact-section_booking theme-light">
+        {/* Microsoft does not allow this booking page in a frame, so it opens in a new tab. */}
+        <Heading tag={headingTag === "h1" ? "h2" : "h3"} variant="h4">Choose a time for your discovery call</Heading>
+        <Paragraph>
+          Our booking calendar shows every open slot. Pick the one that suits you and you'll get a
+          calendar invite with the call details.
+        </Paragraph>
+        <div class="contact-section_actions">
+          <Button element="link" size="large" href={BOOKING_URL} target="_blank" rel="noopener">
+            Choose a time<span class="sr-only"> (opens the booking calendar in a new tab)</span>
+          </Button>
+        </div>
+      </div>
+    ) : (
+      <div slot="column2" class="contact-section_form">
+        <iframe
+          src={`https://link.exactbenefits.com/widget/form/${contactFormId}`}
+          style="width:100%;height:82rem;border:none;border-radius:3px"
+          id={`inline-${contactFormId}`}
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="Contact_Global_Form"
+          data-height="1312"
+          data-layout-iframe-id={`inline-${contactFormId}`}
+          data-form-id={contactFormId}
+          data-cookie-consent="true"
+          data-cookie-consent-provider="auto"
+          title="Contact_Global_Form"
+        ></iframe>
+        <script is:inline src="https://link.exactbenefits.com/js/form_embed.js"></script>
+        <p class="contact-section_note text-style-small">By providing your phone number, you agree to receive messages from Exact Benefits. Message and data rates may apply. Text STOP to opt out or HELP for help. See our <a href="/sms-terms-of-service">SMS Terms of Service</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
+      </div>
+    )}
   </ContentWrapper>
 </Section>
 
@@ -61,6 +111,20 @@ const { render = true } = Astro.props;
   @layer components {
     .contact-section_form {
       width: 100%;
+    }
+
+    .contact-section_booking {
+      padding: var(--space-5);
+      border-radius: var(--radius-main);
+      background-color: var(--background);
+    }
+
+    .contact-section_actions {
+      margin-top: var(--space-3);
+    }
+
+    .contact-section_link {
+      text-decoration: underline;
     }
 
     .contact-section_note {

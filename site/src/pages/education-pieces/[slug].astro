@@ -3,7 +3,6 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/BaseLayout.astro";
 import ArticleLayout from "@/components/content/ArticleLayout.astro";
 import NewsletterSection from "@/components/section/NewsletterSection.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 
 export async function getStaticPaths() {
   const items = await getCollection("education");
@@ -28,5 +27,4 @@ const when = item.data.date.toLocaleDateString("en-US", { month: "long", day: "n
     <Content />
   </ArticleLayout>
   <NewsletterSection tag="" heading={"Get the latest news delivered straight to your inbox."} text={"An easy way to stay informed on Medicare facts, updates, and important changes is to sign up for the Employee Medicare Guide. Helpful articles, tips, and events will be sent directly to your inbox."} book={false} />
-  <ContactSection />
 </Layout>

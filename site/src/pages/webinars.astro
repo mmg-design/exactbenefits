@@ -6,7 +6,6 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Card from "@/components/item/Card.astro";
 import NewsletterSection from "@/components/section/NewsletterSection.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 
 const items = await getCollection("education");
 const formatDate = (date: Date) =>
@@ -33,5 +32,4 @@ const formatDate = (date: Date) =>
 
   <NewsletterSection tag="" heading={"Savings are just the beginning ."} text={"An easy way to stay informed on Medicare facts, updates, and important changes is to sign up for the free Exact Medicare Newsletter. Helpful articles, tips, and events will be sent directly to your inbox.mployee Medicare Guide"} book={false} />
 
-  <ContactSection />
 </Layout>

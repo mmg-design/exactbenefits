@@ -15,7 +15,6 @@ import CarrierLogos from "@/components/section/CarrierLogos.astro";
 import NewsletterSection from "@/components/section/NewsletterSection.astro";
 import PartnershipsSection from "@/components/section/PartnershipsSection.astro";
 import FaqSection from "@/components/section/FaqSection.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 import { partnershipTypes } from "@/lib/partnership-types";
 import whyAnalysis from "@/assets/images/home/home-why-plan-analysis.webp";
 import img0 from "@/assets/images/home/home-partnerships-employers.webp";
@@ -33,7 +32,7 @@ const faqs2 = [{"q": "Can Medicare-eligible employees participate in a CHOICE/IC
     <Heading tag="h2" variant="h2">How can a CHOICE/ICHRA give Medicare-eligible employees better support?</Heading>
     <Paragraph variant="large" maxWidth={34}><strong>Help employees understand how Medicare fits with the CHOICE/ICHRA without asking HR to interpret coverage, compare plans, or manage each individual decision.</strong></Paragraph>
     <ButtonWrapper>
-      <Button element="link" size="large" href={"#call-anchor"}>Schedule My Discovery Call</Button>
+      <Button element="link" size="large" href={"/book-a-call"}>Schedule My Discovery Call</Button>
     </ButtonWrapper>
   </HeroHome>
   <CarrierLogos />
@@ -90,5 +89,4 @@ const faqs2 = [{"q": "Can Medicare-eligible employees participate in a CHOICE/IC
   <FaqSection tag={"FAQs"} heading={"What do employers and employees ask about CHOICE/ICHRA and Medicare?"} items={faqs2} />
   <PartnershipsSection />
   <NewsletterSection />
-  <ContactSection />
 </Layout>

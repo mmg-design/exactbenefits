@@ -10,7 +10,7 @@ export const SITE_LOCALE = "en-US";
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = ["/404", "/example-components", "/education-pieces/medicare-and-preventive-services"];
 
-/** Main phone number, shown in the nav and footer. */
+/** Main phone number, shown on the contact page. */
 export const SITE_PHONE = { label: "+1 888-893-9553", href: "tel:+18888939553" };
 /** Legal entity shown in the footer copyright. */
 export const SITE_LEGAL_NAME = "Exact Benefits Group, LLC";

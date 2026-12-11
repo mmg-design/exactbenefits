@@ -4,7 +4,7 @@ import NavLink from "@/components/global/NavLink.astro";
 import NavMenu from "@/components/global/NavMenu.tsx";
 import Button from "@/components/Button.astro";
 import logo from "@/assets/images/global/global-nav-logo.svg";
-import { SITE_NAME, SITE_PHONE } from "@/consts.ts";
+import { SITE_NAME, SITE_PHONE, CALL_HREF } from "@/consts.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -32,8 +32,8 @@ const dashboard =
 const cfBranch = process.env.CF_PAGES_BRANCH;
 const showDashboard = import.meta.env.DEV || (!!cfBranch && cfBranch !== "main");
 
-/* Every page ends in the contact section except the 404. */
-const callHref = Astro.url.pathname.replace(/\.html$/, "") === "/404" ? "/#call-anchor" : "#call-anchor";
+/* "Schedule My Call" opens the booking page (D-067). */
+const callHref = CALL_HREF;
 
 const desktopMenu = [
   { label: "About", href: "/#about" },

@@ -2,7 +2,6 @@
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/BaseLayout.astro";
 import ArticleLayout from "@/components/content/ArticleLayout.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 
 export async function getStaticPaths() {
   const guides = await getCollection("guides");
@@ -26,5 +25,4 @@ const { Content, headings } = await render(guide);
   >
     <Content />
   </ArticleLayout>
-  <ContactSection />
 </Layout>

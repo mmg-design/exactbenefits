@@ -8,7 +8,6 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Button from "@/components/Button.astro";
 import Img from "@/components/media/Img.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 import CalculatorSavings from "@/components/content/CalculatorSavings.astro";
 import img0 from "@/assets/images/calculator/medicare-pricing-calculator-feature-2.webp";
 import img1 from "@/assets/images/calculator/medicare-pricing-calculator-feature-3.webp";
@@ -25,7 +24,7 @@ const schema = "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n   
       <Heading tag="h1" variant="h2">Medicare Cost Calculator</Heading>
       <Paragraph variant="large" maxWidth={60}><strong>See real numbers before you decide.</strong> See exactly what your team's coverage costs today and what it could cost on a Medicare-based plan, side by side and in real dollars.</Paragraph>
     <ButtonWrapper>
-      <Button element="link" size="large" href={"#call-anchor"}>talk to us</Button>
+      <Button element="link" size="large" href={"/book-a-call"}>talk to us</Button>
     </ButtonWrapper>
     </ContentWrapper>
     <CalculatorSavings variant="compare" disclaimer={"Estimates compare your current per-employee premium against an average Medicare-based cost of $4,200 per employee per year. Actual savings vary by plan type, location, and employee health needs."} />
@@ -54,5 +53,4 @@ const schema = "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n   
     <Img slot="column2" src={img2} alt={"Savings Calculator interface showing potential annual savings for employees age 65 and older with an annual premium of $11,500 per employee. The slider is set to 10 employees. The estimated breakdown shows current cost per employee $11,500, Medicare cost per employee $4,200, savings per employee $7,300, and total annual savings $73,000. A note explains savings estimates are based on average Medicare costs and vary by plan, location, and employee health needs."} />
     </ContentWrapper>
   </Section>
-  <ContactSection />
 </Layout>

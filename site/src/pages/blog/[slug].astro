@@ -2,7 +2,6 @@
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/BaseLayout.astro";
 import ArticleLayout from "@/components/content/ArticleLayout.astro";
-import ContactSection from "@/components/section/ContactSection.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -24,5 +23,4 @@ const { Content, headings } = await render(post);
   >
     <Content />
   </ArticleLayout>
-  <ContactSection />
 </Layout>

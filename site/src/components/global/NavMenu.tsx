@@ -20,7 +20,8 @@ export type NavItem =
       cards: MegaLink[];
       /** Left column of the panel: a short message and a button, such as to the section's landing page. */
       intro: { heading: string; button: NavLink };
-      href?: never;
+      /** Where the label goes when clicked. The panel still opens on hover. */
+      href: string;
       links?: never;
     };
 
@@ -89,24 +90,31 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
             item.cards ? (
               <NavigationMenu.Item key={item.label} value={item.label}>
                 <NavigationMenu.Trigger
-                  className="nav-menu_trigger"
+                  asChild
                   ref={(node) => {
-                    if (node) triggers.current.set(item.label, node);
+                    if (node) triggers.current.set(item.label, node as HTMLButtonElement);
                   }}
                 >
-                  {item.label}
-                  <svg
-                    className="nav-menu_arrow"
-                    viewBox="0 0 66 70"
-                    fill="none"
-                    aria-hidden="true"
+                  {/* A real link: clicking goes to the landing page; hovering opens the panel. */}
+                  <a
+                    className="nav-menu_trigger"
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
                   >
-                    <path
-                      d="M17 2L50 34.9999L17 68"
-                      stroke="currentColor"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
+                    {item.label}
+                    <svg
+                      className="nav-menu_arrow"
+                      viewBox="0 0 66 70"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M17 2L50 34.9999L17 68"
+                        stroke="currentColor"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </a>
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content
                   className="nav-menu_content mega theme-light"

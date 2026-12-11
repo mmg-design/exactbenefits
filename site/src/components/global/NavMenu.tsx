@@ -109,7 +109,7 @@ export default function NavMenu({ items, currentPath = "" }: Props) {
                   </svg>
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content
-                  className="nav-menu_content mega"
+                  className="nav-menu_content mega theme-light"
                   style={{ "--_mega-width": `${MEGA_WIDTH}rem` } as CSSProperties}
                 >
                   <div className="nav-menu_intro">

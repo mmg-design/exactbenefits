@@ -486,7 +486,7 @@ const desktopMenu = [
       column-gap: var(--space-7);
       width: min(var(--_mega-width), 100vw - var(--site-margin) * 2);
       padding: var(--space-6);
-      background-color: var(--light-200);
+      background-color: var(--background);
     }
 
     .nav-menu_intro {
@@ -508,30 +508,40 @@ const desktopMenu = [
     .nav-menu_cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-1) var(--space-3);
+      gap: var(--space-2);
       align-content: start;
     }
 
+    /* Hover and current page take the look of the site's raised Card (Card.astro, .raised). */
     .nav-menu_card {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: var(--space-2);
-      row-gap: 0.125em;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-1);
       height: 100%;
-      padding: var(--space-2);
-      border-radius: var(--radius-small);
+      padding: var(--space-4);
+      border: var(--border-width) solid transparent;
+      border-radius: var(--radius-main);
       color: var(--dark-900);
       text-decoration: none;
       white-space: normal;
-      transition: background-color var(--hover-duration) var(--hover-ease);
+      transition:
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
-          background-color: var(--light-100);
+          background-color: var(--background);
+          border-color: var(--border);
+          box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, black 6%, transparent);
+          & .nav-menu_card-title {
+            color: var(--link-accent);
+          }
         }
       }
+      &:focus-visible,
       &[data-active] {
-        background-color: var(--light-100);
+        border-color: var(--border);
+        box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, black 6%, transparent);
       }
     }
 
@@ -540,7 +550,8 @@ const desktopMenu = [
       place-items: center;
       width: 2.25rem;
       aspect-ratio: 1;
-      border: 0.1875rem solid var(--light-100);
+      margin-bottom: var(--space-1);
+      border: 0.125rem solid var(--light-100);
       border-radius: var(--radius-small);
       background-color: var(--lime-500);
       color: var(--dark-900);
@@ -554,10 +565,10 @@ const desktopMenu = [
     .nav-menu_card-title {
       font-weight: var(--primary-bold);
       line-height: var(--line-height-medium);
+      transition: color var(--hover-duration) var(--hover-ease);
     }
 
     .nav-menu_card-text {
-      grid-column: 2;
       font-size: var(--text-small);
       line-height: var(--text-small-line-height);
       color: var(--text-2);

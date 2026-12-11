@@ -90,7 +90,7 @@ const callHref = CALL_HREF;
 
 const desktopMenu = [
   { label: "About", href: "/#about" },
-  { label: "Medicare Resource Center", cards: resources, intro: resourcesIntro },
+  { label: "Medicare Resource Center", href: resourcesHref, cards: resources, intro: resourcesIntro },
   { label: "Partnerships", href: partnershipsHref },
   ...(showDashboard ? [{ label: "Login", href: dashboard }] : []),
 ];

@@ -5,6 +5,7 @@
 
 | Date | Change | Branch / PR | Environment | Requested by | Approved by |
 |---|---|---|---|---|---|
+| 2026-12-10 | Desktop nav: clicking "Medicare Resource Center" goes to `/medicare-resource-center`; hover still opens the mega panel (D-068) | `content/resource-center-trigger-link` → PR pending | Staging preview | Andy Milligan | Andy Milligan |
 | 2026-12-10 | Resource Center mega menu: white panel, icon above each title, thinner white outline on icons, hover gives each card the raised-card look (border, rounded corners, shadow, teal title); "Explore All" matches the other CTAs (D-068) | `content/resource-mega-menu-hover` → [PR #41](https://github.com/mmg-design/exactbenefits/pull/41) | Staging preview | Andy Milligan | Andy Milligan |
 | 2026-12-10 | Resource Center mega menu layout: centred under the nav, message and "Explore All" button (to `/medicare-resource-center`) on the left, cards in a 3-column grid on the right, smaller icon tiles with a white border (D-068) | `content/resource-mega-menu-layout` → [PR #40](https://github.com/mmg-design/exactbenefits/pull/40) | Staging preview | Andy Milligan | Andy Milligan |
 | 2026-12-10 | Nav "Medicare Resource Center" opens on hover as a mega panel of six icon cards with short descriptions, plus a link to the `/medicare-resource-center` page (kept). Mobile menu has the Resource Center dropdown again (D-068) | `content/resource-center-mega-menu` → [PR #39](https://github.com/mmg-design/exactbenefits/pull/39) | Staging preview | Andy Milligan | Andy Milligan |

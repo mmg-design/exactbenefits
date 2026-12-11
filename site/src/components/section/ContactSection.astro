@@ -7,7 +7,7 @@ import RichText from "@/components/typography/RichText.astro";
 import Img from "@/components/media/Img.astro";
 import Button from "@/components/Button.astro";
 import socialProof from "@/assets/images/home/home-contact-social-proof.webp";
-import { BOOKING_URL, CALL_HREF, CONTACT_HREF } from "@/consts.ts";
+import { BOOKING_URL, CALL_HREF, CONTACT_HREF, SITE_PHONE } from "@/consts.ts";
 
 /*
  * The booking and contact pages (D-067). Each page holds one of these; pages no longer end
@@ -60,6 +60,9 @@ const lead =
         Prefer to send a message instead? <a class="contact-section_link" href={CONTACT_HREF}>Use our contact form</a>.
       </Paragraph>
     ) : (
+      <Paragraph variant="large">
+        Call us: <a class="contact-section_link" href={SITE_PHONE.href}><strong>{SITE_PHONE.label}</strong></a>
+      </Paragraph>
       <Paragraph>
         Ready to talk now? <a class="contact-section_link" href={CALL_HREF}>Book a call</a>.
       </Paragraph>

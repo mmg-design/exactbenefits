@@ -4,7 +4,7 @@ import NavLink from "@/components/global/NavLink.astro";
 import NavMenu from "@/components/global/NavMenu.tsx";
 import Button from "@/components/Button.astro";
 import logo from "@/assets/images/global/global-nav-logo.svg";
-import { SITE_NAME, SITE_PHONE, CALL_HREF } from "@/consts.ts";
+import { SITE_NAME, CALL_HREF, CONTACT_HREF } from "@/consts.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -72,8 +72,8 @@ const desktopMenu = [
             {showDashboard && <NavLink href={dashboard}>Login</NavLink>}
           </ul>
           <div class="nav_buttons">
-            <Button element="link" href={SITE_PHONE.href} emphasis="accent">
-              {SITE_PHONE.label}
+            <Button element="link" href={CONTACT_HREF} emphasis="accent">
+              Contact Us
             </Button>
             <Button element="link" href={callHref}>
               Schedule My Call

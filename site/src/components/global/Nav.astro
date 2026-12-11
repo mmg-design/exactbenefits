@@ -2,6 +2,13 @@
 import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import NavMenu from "@/components/global/NavMenu.tsx";
+import Dropdown from "@/components/interactive/Dropdown.astro";
+import iconEnroll from "@/assets/icons/clipboard-check.svg?raw";
+import iconForm from "@/assets/icons/file-text.svg?raw";
+import iconAccount from "@/assets/icons/id-card.svg?raw";
+import iconPartD from "@/assets/icons/pill.svg?raw";
+import iconCalculator from "@/assets/icons/calculator.svg?raw";
+import iconBlog from "@/assets/icons/newspaper.svg?raw";
 import Button from "@/components/Button.astro";
 import logo from "@/assets/images/global/global-nav-logo.svg";
 import { SITE_NAME, CALL_HREF, CONTACT_HREF } from "@/consts.ts";
@@ -15,8 +22,50 @@ interface Props {
 
 const { render = true, overlap = false } = Astro.props;
 
-/* "Medicare Resource Center" opens its tile landing page (D-066); the guides are listed there. */
+/*
+ * "Medicare Resource Center" opens on hover as a mega panel of icon cards (D-068). The panel
+ * ends in a link to the landing page (D-066), which lists the same guides as tiles.
+ */
 const resourcesHref = "/medicare-resource-center";
+const resources = [
+  {
+    href: "/medicare-part-a-and-b",
+    label: "Enroll in Medicare Parts A & B",
+    description: "Step-by-step SSA walkthrough for signing up online.",
+    icon: iconEnroll,
+  },
+  {
+    href: "/filling-out-the-l564-form",
+    label: "CMS-L564 Form Guide",
+    description: "Complete Section B for employers and submit it to SSA.",
+    icon: iconForm,
+  },
+  {
+    href: "/creating-a-social-security-account",
+    label: "Set Up Your Social Security Account",
+    description: "Create your Login.gov sign-in and verify your identity.",
+    icon: iconAccount,
+  },
+  {
+    href: "/enrolling-in-part-d",
+    label: "Medicare Part D Enrollment",
+    description: "Compare drug plans and complete your enrollment.",
+    icon: iconPartD,
+  },
+  {
+    href: "/medicare-pricing-calculator",
+    label: "Medicare Savings Calculator",
+    description: "Estimate what your company could save with Medicare.",
+    icon: iconCalculator,
+  },
+  {
+    href: "/blogs",
+    label: "The Exact Blog + Newsletter",
+    description: "Articles on Medicare timing, compliance and strategy.",
+    icon: iconBlog,
+  },
+];
+const resourcesFooter = { href: resourcesHref, label: "View the full Medicare Resource Center" };
 
 /* Partnership tiles on the homepage: visitors pick the option that fits them there. */
 const partnershipsHref = "/#partnerships";
@@ -37,7 +86,7 @@ const callHref = CALL_HREF;
 
 const desktopMenu = [
   { label: "About", href: "/#about" },
-  { label: "Medicare Resource Center", href: resourcesHref },
+  { label: "Medicare Resource Center", cards: resources, footer: resourcesFooter },
   { label: "Partnerships", href: partnershipsHref },
   ...(showDashboard ? [{ label: "Login", href: dashboard }] : []),
 ];
@@ -67,7 +116,16 @@ const desktopMenu = [
           />
           <ul class="nav_links">
             <NavLink href="/#about">About</NavLink>
-            <NavLink href={resourcesHref}>Medicare Resource Center</NavLink>
+            <li>
+              <Dropdown label="Medicare Resource Center" variant="responsive">
+                <ul class="nav_sublinks">
+                  {resources.map((link) => (
+                    <NavLink href={link.href}>{link.label}</NavLink>
+                  ))}
+                  <NavLink href={resourcesHref}>{resourcesFooter.label}</NavLink>
+                </ul>
+              </Dropdown>
+            </li>
             <NavLink href={partnershipsHref}>Partnerships</NavLink>
             {showDashboard && <NavLink href={dashboard}>Login</NavLink>}
           </ul>
@@ -414,6 +472,85 @@ const desktopMenu = [
       }
       &[data-motion="to-end"] {
         animation: nav-menu-to-end calc(var(--open-duration) * 1.25) var(--open-ease);
+      }
+    }
+
+    /* Mega panel: a grid of icon cards (Medicare Resource Center, D-068) */
+    .nav-menu_content.mega {
+      width: min(var(--_mega-width), 100vw - var(--site-margin) * 2);
+      padding: var(--space-4);
+    }
+
+    .nav-menu_cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-1);
+    }
+
+    .nav-menu_card {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-1);
+      height: 100%;
+      padding: var(--space-4);
+      border-radius: var(--radius-small);
+      color: var(--dark-900);
+      text-decoration: none;
+      white-space: normal;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--light-200);
+        }
+      }
+      &[data-active] {
+        background-color: var(--teal-50);
+      }
+    }
+
+    .nav-menu_card-icon {
+      display: grid;
+      margin-bottom: var(--space-1);
+      place-items: center;
+      width: 3rem;
+      aspect-ratio: 1;
+      border-radius: var(--radius-small);
+      background-color: var(--lime-500);
+      color: var(--dark-900);
+      box-shadow: 0 0.25rem 0.75rem var(--shadow-soft);
+      & svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    .nav-menu_card-title {
+      font-family: var(--heading-family);
+      font-size: var(--h5);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      text-wrap: balance;
+    }
+
+    .nav-menu_card-text {
+      font-size: var(--text-small);
+      line-height: var(--text-small-line-height);
+      color: var(--text-2);
+    }
+
+    .nav-menu_footer {
+      display: block;
+      margin-top: var(--space-2);
+      padding: var(--space-3) var(--space-4) 0;
+      border-top: var(--border-width) solid var(--light-300);
+      color: var(--teal-700);
+      font-weight: var(--primary-bold);
+      text-decoration: none;
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
 

@@ -2,7 +2,6 @@
 import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import NavMenu from "@/components/global/NavMenu.tsx";
-import Dropdown from "@/components/interactive/Dropdown.astro";
 import Button from "@/components/Button.astro";
 import logo from "@/assets/images/global/global-nav-logo.svg";
 import { SITE_NAME, SITE_PHONE } from "@/consts.ts";
@@ -16,20 +15,8 @@ interface Props {
 
 const { render = true, overlap = false } = Astro.props;
 
-const resources = [
-  { href: "/blogs", label: "The Exact Blog + Newsletter" },
-  {
-    href: "/medicare-part-a-and-b",
-    label: "How to Enroll in Medicare: A Step-by-Step Instruction Guide",
-  },
-  { href: "/filling-out-the-l564-form", label: "CMS-L564 Form Guide" },
-  {
-    href: "/creating-a-social-security-account",
-    label: "Set Up Your Social Security Account",
-  },
-  { href: "/enrolling-in-part-d", label: "Medicare Part D Enrollment" },
-  { href: "/medicare-pricing-calculator", label: "Medicare Savings Calculator" },
-];
+/* "Medicare Resource Center" opens its tile landing page (D-066); the guides are listed there. */
+const resourcesHref = "/medicare-resource-center";
 
 /* Partnership tiles on the homepage: visitors pick the option that fits them there. */
 const partnershipsHref = "/#partnerships";
@@ -50,7 +37,7 @@ const callHref = Astro.url.pathname.replace(/\.html$/, "") === "/404" ? "/#call-
 
 const desktopMenu = [
   { label: "About", href: "/#about" },
-  { label: "Medicare Resource Center", links: resources },
+  { label: "Medicare Resource Center", href: resourcesHref },
   { label: "Partnerships", href: partnershipsHref },
   ...(showDashboard ? [{ label: "Login", href: dashboard }] : []),
 ];
@@ -80,15 +67,7 @@ const desktopMenu = [
           />
           <ul class="nav_links">
             <NavLink href="/#about">About</NavLink>
-            <li>
-              <Dropdown label="Medicare Resource Center" variant="responsive">
-                <ul class="nav_sublinks">
-                  {resources.map((link) => (
-                    <NavLink href={link.href}>{link.label}</NavLink>
-                  ))}
-                </ul>
-              </Dropdown>
-            </li>
+            <NavLink href={resourcesHref}>Medicare Resource Center</NavLink>
             <NavLink href={partnershipsHref}>Partnerships</NavLink>
             {showDashboard && <NavLink href={dashboard}>Login</NavLink>}
           </ul>

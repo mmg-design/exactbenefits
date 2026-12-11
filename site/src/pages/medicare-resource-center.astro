@@ -1,0 +1,110 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Card from "@/components/item/Card.astro";
+import ContactSection from "@/components/section/ContactSection.astro";
+
+/*
+ * Landing page for the nav's "Medicare Resource Center" (review comments 40 and 41, D-066).
+ * Part A and B enrollment comes first and on its own, because it is what comes up most on
+ * initial client calls. The other tiles are the pages the nav dropdown used to list.
+ */
+const featured = {
+  eyebrow: "Start here",
+  heading: "How to Enroll in Medicare Parts A & B",
+  text: "Sign up for Medicare Part A and B online with this step-by-step SSA walkthrough. See what you need before you apply and how to finish your Medicare application.",
+  buttonLabel: "Open the enrollment guide",
+  buttonHref: "/medicare-part-a-and-b",
+};
+
+const resources = [
+  {
+    eyebrow: "Employers",
+    heading: "CMS-L564 Form Guide",
+    text: "Step-by-step help with the L564 Request for Employment Information, Section B for employers, and how to submit it to SSA.",
+    buttonLabel: "Open the L564 guide",
+    buttonHref: "/filling-out-the-l564-form",
+  },
+  {
+    eyebrow: "Getting ready",
+    heading: "Set Up Your Social Security Account",
+    text: "Create your Login.gov sign-in, verify your identity, and get ready to apply for Medicare.",
+    buttonLabel: "Open the account guide",
+    buttonHref: "/creating-a-social-security-account",
+  },
+  {
+    eyebrow: "Drug coverage",
+    heading: "Medicare Part D Enrollment",
+    text: "Compare drug plans with the Medicare.gov Plan Finder, choose coverage, and complete your enrollment.",
+    buttonLabel: "Open the Part D guide",
+    buttonHref: "/enrolling-in-part-d",
+  },
+  {
+    eyebrow: "Tool",
+    heading: "Medicare Savings Calculator",
+    text: "Estimate what your company could save when eligible employees move from the group plan to Medicare.",
+    buttonLabel: "Open the calculator",
+    buttonHref: "/medicare-pricing-calculator",
+  },
+  {
+    eyebrow: "Insights",
+    heading: "The Exact Blog + Newsletter",
+    text: "Articles for employers and HR teams on Medicare timing, compliance, penalties and strategy.",
+    buttonLabel: "Read the blog",
+    buttonHref: "/blogs",
+  },
+];
+---
+
+<Layout
+  fullTitle={"Medicare Resource Center | Guides & Tools | Exact Benefits"}
+  description={"Step-by-step Medicare guides for employers and employees: Part A and B enrollment, the CMS-L564 form, your Social Security account, Part D, and a savings calculator."}
+>
+  <Section align="center" paddingBottom="small">
+    <ContentWrapper centered>
+      <Eyebrow variant="tag">Medicare Resource Center</Eyebrow>
+      <Heading tag="h1" variant="h2" maxWidth={24}>Medicare guides and tools, step by step</Heading>
+      <Paragraph variant="large" maxWidth={50}>
+        Plain-language walkthroughs for the forms and sign-ups that come with moving to Medicare,
+        for employees and the HR teams supporting them.
+      </Paragraph>
+    </ContentWrapper>
+  </Section>
+
+  <Section paddingTop="none" paddingBottom="small">
+    <Card
+      raised
+      eyebrow={featured.eyebrow}
+      heading={featured.heading}
+      headingTag="h2"
+      headingVariant="h3"
+      text={featured.text}
+      buttonLabel={featured.buttonLabel}
+      buttonHref={featured.buttonHref}
+    />
+  </Section>
+
+  <Section paddingTop="none">
+    <Heading tag="h2" variant="h4">More guides and tools</Heading>
+    <Grid small={2} large={3}>
+      {resources.map((r) => (
+        <Card
+          raised
+          eyebrow={r.eyebrow}
+          heading={r.heading}
+          headingTag="h3"
+          text={r.text}
+          buttonLabel={r.buttonLabel}
+          buttonHref={r.buttonHref}
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <ContactSection />
+</Layout>
